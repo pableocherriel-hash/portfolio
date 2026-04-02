@@ -1,0 +1,301 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cherriel Rose Guinialope | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'portfolio/css/style.css' %}">
+</head>
+<body>
+
+    <!-- NAVIGATION -->
+    <nav class="navbar" id="navbar">
+
+        <ul class="nav-links">
+            <li><a href="#hero" class="nav-link active">Home</a></li>
+            <li><a href="#about" class="nav-link">About</a></li>
+            <li><a href="#skills" class="nav-link">Skills</a></li>
+            <li><a href="#certifications" class="nav-link">Certifications</a></li>
+            <li><a href="#hobbies" class="nav-link">Hobbies</a></li>
+            <li><a href="#contact" class="nav-link">Contact</a></li>
+        </ul>
+        <button class="hamburger" id="hamburger" aria-label="Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+        <div class="hero-bg-shape shape-1"></div>
+        <div class="hero-bg-shape shape-2"></div>
+        <div class="hero-bg-shape shape-3"></div>
+
+        <div class="hero-content">
+            <div class="hero-text">
+                <p class="hero-greeting animate-in" style="--delay:0.1s">Hi! I am</p>
+                <h1 class="hero-name animate-in" style="--delay:0.2s">
+                    Cherriel Rose<br>
+                    <em>Guinialope</em>
+                </h1>
+                <p class="hero-role animate-in" style="--delay:0.35s">
+                    <span class="role-tag">Student Developer</span>
+                    <span class="role-divider">✦</span>
+                    <span class="role-tag">Python Enthusiast</span>
+                </p>
+                <p class="hero-school animate-in" style="--delay:0.45s">
+                    📍 Negros Oriental State University
+                </p>
+                <div class="hero-cta animate-in" style="--delay:0.55s">
+                    <a href="#contact" class="btn-primary">Get In Touch</a>
+                    <a href="#about" class="btn-ghost">View My Work ↓</a>
+                </div>
+            </div>
+            <div class="hero-image animate-in" style="--delay:0.3s">
+                <div class="img-frame">
+                    <div class="img-deco deco-top-right"></div>
+                    <div class="img-deco deco-bottom-left"></div>
+                    <img src="{% static 'portfolio/images/profile.jpeg' %}" alt="Cherriel Rose Guinialope" class="profile-photo">
+                </div>
+                <div class="floating-badge badge-python">
+                    <span>🐍</span> Python
+                </div>
+                <div class="floating-badge badge-django">
+                    <span>🌐</span> Django
+                </div>
+            </div>
+        </div>
+
+
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="section about-section" id="about">
+        <div class="container">
+            <div class="section-label">// 01 About Me</div>
+            <div class="about-grid">
+                <div class="about-text">
+                    <h2 class="section-title">Passionate Student &<br><em>Aspiring Developer</em></h2>
+                    <p class="about-desc">
+                        I'm a Computer Science student at <strong>Negros Oriental State University</strong> with a 
+                        deep passion for Python programming and web development. I believe in learning by doing — 
+                        hands-on coding is where I thrive most.
+                    </p>
+                    <p class="about-desc">
+                        Currently expanding my skills in Django web framework, I'm building a foundation for a 
+                        career in software development. Beyond code, I'm a creative soul who loves drawing, 
+                        painting, singing, and dancing.
+                    </p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <span class="stat-number">2+</span>
+                            <span class="stat-label">Certifications</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-number">3+</span>
+                            <span class="stat-label">Projects Built</span>
+                        </div>
+                        <div class="stat-divider"></div>
+                        <div class="stat-item">
+                            <span class="stat-number">4</span>
+                            <span class="stat-label">Creative Hobbies</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-card-stack">
+                    <div class="info-card card-university">
+                        <div class="card-icon">🎓</div>
+                        <div class="card-text">
+                            <strong>Negros Oriental State University</strong>
+                            <span>Computer Science Student</span>
+                        </div>
+                    </div>
+                    <div class="info-card card-focus">
+                        <div class="card-icon">💻</div>
+                        <div class="card-text">
+                            <strong>Hands-On Python Coding</strong>
+                            <span>Django & Web Development</span>
+                        </div>
+                    </div>
+                    <div class="info-card card-email">
+                        <div class="card-icon">📧</div>
+                        <div class="card-text">
+                            <strong>pableocherriel@gmail.com</strong>
+                            <span>Open to opportunities</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SKILLS SECTION -->
+    <section class="section skills-section" id="skills">
+        <div class="container">
+            <div class="section-label">// 02 Skills</div>
+            <h2 class="section-title">Technical <em>Expertise</em></h2>
+            <p class="section-sub">Building real projects through hands-on learning and dedication.</p>
+            <div class="skills-grid">
+                {% for skill in skills %}
+                <div class="skill-card" style="--i:{{ forloop.counter }}">
+                    <div class="skill-icon">{{ skill.icon }}</div>
+                    <div class="skill-info">
+                        <div class="skill-header">
+                            <span class="skill-name">{{ skill.name }}</span>
+                            <span class="skill-percent">{{ skill.level }}%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-width="{{ skill.level }}"></div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- CERTIFICATIONS SECTION -->
+    <section class="section cert-section" id="certifications">
+        <div class="container">
+            <div class="section-label">// 03 Certifications</div>
+            <h2 class="section-title">Training &<br><em>Certifications</em></h2>
+
+            <!-- Certificate Image Highlight -->
+            <div class="cert-highlight">
+                <div class="cert-img-wrap">
+                    <img src="{% static 'portfolio/images/certificate.jpeg' %}" alt="GeeksforGeeks Python Certificate" class="cert-photo">
+                    <div class="cert-badge-overlay">✓ Verified</div>
+                </div>
+                <div class="cert-featured-info">
+                    <span class="cert-tag">Featured Certificate</span>
+                    <h3>Python Skill Up</h3>
+                    <p>Issued by <strong>GeeksforGeeks × Nation SkillUp</strong></p>
+                    <p class="cert-name-on-cert">Awarded to: <em>Guinialope, Cherriel Rose P.</em></p>
+                </div>
+            </div>
+
+            <div class="cert-cards">
+                {% for cert in certifications %}
+                <div class="cert-card" style="--i:{{ forloop.counter }}">
+                    <div class="cert-card-top">
+                        <span class="cert-badge">{{ cert.badge }}</span>
+                        <span class="cert-year">{{ cert.year }}</span>
+                    </div>
+                    <h3 class="cert-title">{{ cert.title }}</h3>
+                    <p class="cert-issuer">by {{ cert.issuer }}</p>
+                    <p class="cert-desc">{{ cert.desc }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- HOBBIES SECTION -->
+    <section class="section hobbies-section" id="hobbies">
+        <div class="container">
+            <div class="section-label">// 04 Hobbies</div>
+            <h2 class="section-title">Beyond <em>Code</em></h2>
+            <p class="section-sub">Creative pursuits that fuel my imagination and balance my technical work.</p>
+            <div class="hobbies-grid">
+                {% for hobby in hobbies %}
+                <div class="hobby-card" style="--i:{{ forloop.counter }}">
+                    <div class="hobby-icon">{{ hobby.icon }}</div>
+                    <h3 class="hobby-name">{{ hobby.name }}</h3>
+                    <p class="hobby-desc">{{ hobby.desc }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="section contact-section" id="contact">
+        <div class="container">
+            <div class="section-label">// 05 Contact</div>
+            <h2 class="section-title">Let's <em>Connect</em></h2>
+            <p class="section-sub">Open to internships, collaborations, and learning opportunities.</p>
+
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">📧</div>
+                        <div>
+                            <strong>Email</strong>
+                            <a href="mailto:pableocherriel@gmail.com">pableocherriel@gmail.com</a>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <strong>Location</strong>
+                            <span>Negros Oriental, Philippines</span>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">🎓</div>
+                        <div>
+                            <strong>University</strong>
+                            <span>Negros Oriental State University</span>
+                        </div>
+                    </div>
+                    <div class="contact-availability">
+                        <span class="avail-dot"></span>
+                        Available for opportunities
+                    </div>
+                </div>
+
+                <div class="contact-form-wrap">
+                    {% if messages %}
+                        {% for message in messages %}
+                        <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                        {% endfor %}
+                    {% endif %}
+                    <form method="POST" action="{% url 'contact' %}" id="contactForm" class="contact-form">
+                        {% csrf_token %}
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="id_name">Full Name</label>
+                                <input type="text" name="name" id="id_name" class="form-input" placeholder="Your Name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="id_email">Email Address</label>
+                                <input type="email" name="email" id="id_email" class="form-input" placeholder="your@email.com" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="id_subject">Subject</label>
+                            <input type="text" name="subject" id="id_subject" class="form-input" placeholder="How can I help?" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="id_message">Message</label>
+                            <textarea name="message" id="id_message" class="form-textarea" placeholder="Tell me more..." rows="5" required></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit" id="submitBtn">
+                            <span class="btn-text">Send Message</span>
+                            <span class="btn-arrow">→</span>
+                        </button>
+                        <div id="formSuccess" class="form-success" style="display:none;">
+                            ✅ Message sent! I'll get back to you soon.
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <p class="footer-name">Cherriel Rose Guinialope</p>
+            <p class="footer-sub">Student Developer · NORSU · Philippines</p>
+            <p class="footer-copy">© 2026 All rights reserved</p>
+        </div>
+    </footer>
+
+    <script src="{% static 'portfolio/js/main.js' %}"></script>
+</body>
+</html>
